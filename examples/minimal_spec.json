@@ -1,0 +1,97 @@
+{
+  "case_id": "synthetic-graphical-abstract-v1",
+  "output_contract": {
+    "required_formats": ["svg", "png", "pdf"],
+    "page_count": 1,
+    "preserve_case_specific_field": "kept-verbatim"
+  },
+  "title": "Synthetic response comparison",
+  "canvas": {
+    "width": 1200,
+    "height": 675,
+    "thumbnail_width": 600,
+    "background": "#F4F7FA"
+  },
+  "reading_order": ["question", "method", "result", "conclusion"],
+  "question": {
+    "text": "How does the declared synthetic response differ between group A and group B?",
+    "source_ids": ["S1"]
+  },
+  "method": {
+    "steps": [
+      {"label": "Synthetic input", "kind": "schematic"},
+      {"label": "Identical workflow", "kind": "schematic"},
+      {"label": "Record response", "kind": "schematic"}
+    ],
+    "source_ids": ["S1"]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "In this synthetic example, group B had a lower response than group A (45% vs 62%; −17 percentage points).",
+      "evidence": {
+        "source_id": "S2",
+        "locator": "examples/synthetic_notes.md, baseline table",
+        "design": "synthetic fixture"
+      },
+      "relationship": "association",
+      "direction": "decrease",
+      "comparison": {
+        "reference_group": "a",
+        "target_group": "b",
+        "metric": "absolute_difference",
+        "value": -17,
+        "unit": "percentage points"
+      },
+      "qualifiers": ["Two synthetic groups only; no inference beyond the fixture"],
+      "selection": {
+        "selected": true,
+        "reason": "It directly answers the synthetic question and has complete group, unit, scale, and locator fields"
+      }
+    },
+    {
+      "id": "C2",
+      "statement": "The synthetic workflow contains three declared steps.",
+      "evidence": {
+        "source_id": "S1",
+        "locator": "examples/synthetic_notes.md, synthetic workflow paragraph",
+        "design": "synthetic fixture"
+      },
+      "relationship": "descriptive",
+      "direction": "not_applicable",
+      "qualifiers": ["Describes the fixture, not an empirical method"],
+      "selection": {
+        "selected": false,
+        "reason": "Method context is retained in the schematic rather than competing with the core quantitative result"
+      }
+    }
+  ],
+  "primary_claim_id": "C1",
+  "result": {
+    "kind": "bar",
+    "claim_id": "C1",
+    "unit": "%",
+    "error_meaning": "Declared synthetic spread; not an inferred SD, SE, or confidence interval",
+    "groups": [
+      {"id": "a", "label": "Group A", "value": 62, "error": 4, "value_label": "62%", "color": "#276FBF"},
+      {"id": "b", "label": "Group B", "value": 45, "error": 5, "value_label": "45%", "color": "#D1495B"}
+    ],
+    "y_axis": {
+      "label": "Synthetic response (%)",
+      "min": 0,
+      "max": 80,
+      "ticks": [0, 20, 40, 60, 80]
+    },
+    "note": "Synthetic values; bars are data, method boxes are schematic"
+  },
+  "conclusion": {
+    "text": "Group B shows a lower synthetic response; no causal or real-world inference is made.",
+    "qualifiers": ["Synthetic fixture only", "No significance test is claimed"],
+    "source_ids": ["S2"]
+  },
+  "sources": [
+    {"id": "S1", "path": "examples/synthetic_notes.md#workflow", "kind": "synthetic"},
+    {"id": "S2", "path": "examples/synthetic_notes.md#baseline-and-modification", "kind": "synthetic"}
+  ],
+  "limitations": ["Only synthetic source notes are available", "Thumbnail readability still requires visual inspection"]
+}

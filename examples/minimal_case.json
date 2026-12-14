@@ -1,0 +1,9 @@
+{
+  "case_id": "synthetic-graphical-abstract-v1",
+  "output_contract": {
+    "required_formats": ["svg", "png", "pdf"],
+    "page_count": 1,
+    "preserve_case_specific_field": "kept-verbatim"
+  },
+  "_comment": "Pass examples/minimal_spec.json explicitly to run_case.py; without a specification the runtime deliberately produces an evidence-gap fallback."
+}

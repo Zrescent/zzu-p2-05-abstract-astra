@@ -1,0 +1,29 @@
+{
+  "operations": [
+    {
+      "op": "set_bar_value",
+      "group_id": "b",
+      "value": 48,
+      "error": 5,
+      "value_label": "48%",
+      "comparison": {
+        "reference_group": "a",
+        "target_group": "b",
+        "metric": "absolute_difference",
+        "value": -14,
+        "unit": "percentage points"
+      },
+      "direction": "decrease",
+      "claim_statement": "In this synthetic modification, group B had a lower response than group A (48% vs 62%; −14 percentage points).",
+      "source_id": "S2",
+      "locator": "examples/synthetic_notes.md, modification-test row",
+      "reason": "Exercise linked bar, label, error bar, and claim updates using the declared synthetic modification"
+    },
+    {
+      "op": "set_attributes",
+      "id": "bar-b-rect",
+      "attributes": {"fill": "#B83A4B"},
+      "reason": "Verify that a local color edit also updates the shared legend mapping"
+    }
+  ]
+}
